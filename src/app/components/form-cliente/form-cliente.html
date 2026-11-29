@@ -1,0 +1,8 @@
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <input formControlName="nombre" placeholder="Nombre" />
+  <input formControlName="email" placeholder="Email" />
+  <input formControlName="telefono" placeholder="Teléfono" />
+  <input formControlName="empresa" placeholder="Empresa" />
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+</form>
