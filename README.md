@@ -28,7 +28,7 @@ CRM sencillo para que un negocio pequeño gestione clientes, seguimiento de vent
 
 ```bash
 git clone https://github.com/AHOrtiz/crm-portfolio.git
-cd crm-portfolio
+cd crm-portfolio/frontend
 npm install
 ng serve
 ```
