@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateClienteDto } from './dto/create-cliente.dto.js';
 import { UpdateClienteDto } from './dto/update-cliente.dto.js';
 
@@ -10,7 +10,9 @@ export class ClientesService {
     { id: 3, nombre: 'Juan', empresa: 'Universidad', etapa: 'propuesta' },
   ];
   create(createClienteDto: CreateClienteDto) {
-    return 'This action adds a new cliente';
+    const nuevo = { id: Date.now(), ...createClienteDto };
+    this.clientes = [...this.clientes, nuevo];
+    return nuevo;
   }
 
   findAll() {
@@ -18,7 +20,11 @@ export class ClientesService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} cliente`;
+    const cliente = this.clientes.find((c) => c.id === id);
+    if (!cliente) {
+      throw new NotFoundException(`Cliente con id ${id} no encontrado`);     
+    }
+     return cliente;
   }
 
   update(id: number, updateClienteDto: UpdateClienteDto) {

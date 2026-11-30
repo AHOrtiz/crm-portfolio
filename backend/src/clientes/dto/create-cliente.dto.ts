@@ -1,1 +1,5 @@
-export class CreateClienteDto {}
+export class CreateClienteDto {
+  nombre: string;
+  empresa: string;
+  etapa: string;
+}
