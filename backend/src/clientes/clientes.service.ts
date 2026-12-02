@@ -1,6 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateClienteDto } from './dto/create-cliente.dto.js';
 import { UpdateClienteDto } from './dto/update-cliente.dto.js';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Cliente } from './entities/cliente.entity.js';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class ClientesService {
@@ -9,29 +12,36 @@ export class ClientesService {
     { id: 2, nombre: 'Pedro', empresa: 'El Sol', etapa: 'contactado' },
     { id: 3, nombre: 'Juan', empresa: 'Universidad', etapa: 'propuesta' },
   ];
+
+  constructor(
+    @InjectRepository(Cliente)
+    private readonly clientesRepo: Repository<Cliente>,
+  ) {}
   create(createClienteDto: CreateClienteDto) {
-    const nuevo = { id: Date.now(), ...createClienteDto };
-    this.clientes = [...this.clientes, nuevo];
-    return nuevo;
+    const cliente = this.clientesRepo.create(createClienteDto);
+    return this.clientesRepo.save(cliente);
   }
 
   findAll() {
-    return this.clientes;
+    return this.clientesRepo.find();
   }
 
-  findOne(id: number) {
-    const cliente = this.clientes.find((c) => c.id === id);
+  async findOne(id: number) {
+    const cliente = await this.clientesRepo.findOneBy({ id });
     if (!cliente) {
-      throw new NotFoundException(`Cliente con id ${id} no encontrado`);     
+      throw new NotFoundException(`Cliente con id ${id} no encontrado`);
     }
-     return cliente;
+    return cliente;
   }
 
-  update(id: number, updateClienteDto: UpdateClienteDto) {
-    return `This action updates a #${id} cliente`;
+  async update(id: number, updateClienteDto: UpdateClienteDto) {
+    const cliente = await this.findOne(id);
+    Object.assign(cliente, updateClienteDto);
+    return this.clientesRepo.save(cliente);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} cliente`;
+  async remove(id: number) {
+    const cliente = await this.findOne(id);
+    return this.clientesRepo.remove(cliente);
   }
 }
