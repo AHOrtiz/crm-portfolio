@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { ClientesModule } from './clientes/clientes.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { UsuariosModule } from './usuarios/usuarios.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -28,6 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       }),
       }),
     ClientesModule,
+    UsuariosModule,
   ],
   controllers: [AppController],
   providers: [AppService],
