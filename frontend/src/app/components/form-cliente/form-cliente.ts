@@ -23,9 +23,9 @@ export class FormCliente {
     if (this.form.invalid) return;
 
     const cliente: Cliente = {
-      id: Date.now(),
       ...this.form.getRawValue(),
       etapa: 'nuevo',
+      id: 0
     };
     this.clienteNuevo.emit(cliente);
     this.form.reset();

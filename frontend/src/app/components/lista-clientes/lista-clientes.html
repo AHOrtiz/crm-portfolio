@@ -1,4 +1,4 @@
-<!-- <app-form-cliente (clienteNuevo)="addCliente($event)"></app-form-cliente> -->
+<app-form-cliente (clienteNuevo)="addCliente($event)"></app-form-cliente>
 
 <table>
   <thead>
@@ -16,12 +16,12 @@
     <tr>
       <td>{{cliente.nombre}}</td>
       <td>{{cliente.email}}</td>
-      <td>{{cliente.telefono ?? 'Sin teléfono'}}</td>
+      <td>{{cliente.telefono || 'Sin teléfono'}}</td>
       <td>{{cliente.empresa}}</td>
       <td>
         <span [class]="'etapa ' + cliente.etapa">{{cliente.etapa}}</span>
       </td>
-      <!-- <td><button (click)="eliminar(cliente.id)">Eliminar</button></td> -->
+      <td><button (click)="eliminar(cliente.id)">Eliminar</button></td>
     </tr>
     }
   </tbody>

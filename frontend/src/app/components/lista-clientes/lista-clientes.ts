@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { clientesDemo } from '../../models/clientes-demo';
 import { FormCliente } from '../form-cliente/form-cliente';
 import { Cliente } from '../../models/cliente';
-import { Clientes } from '../../services/clientes';
+import { ClientesService } from '../../services/clientes.service';
 
 @Component({
   imports: [FormCliente],
@@ -11,22 +11,26 @@ import { Clientes } from '../../services/clientes';
   templateUrl: './lista-clientes.html',
 })
 export class ListaClientes {
- public clientesService = inject(Clientes);
-clientes = signal<Cliente[]>([]);
+  public clientesService = inject(ClientesService);
+  clientes = signal<Cliente[]>([]);
 
- obtenerClientes() {
-     this.clientesService.obtenerTodos().subscribe((data: Cliente[]) => {
-       this.clientes.set(data);
-     });
+  obtenerClientes() {
+    this.clientesService.obtenerTodos().subscribe((data: Cliente[]) => {
+      this.clientes.set(data);
+    });
   }
 
   ngOnInit() {
     this.obtenerClientes();
   }
-// eliminar(id: number) {
-//   this.clientes = this.clientes.filter(c => c.id !== id);
-// }
-// addCliente(cliente: Cliente){
-//    this.clientes = [...this.clientes, cliente];
-// }
+  eliminar(id: number) {
+    this.clientesService.eliminar(id).subscribe(() => {
+      this.clientes.update((lista) => lista.filter((c) => c.id !== id));
+    });
+  }
+  addCliente(datos: Omit<Cliente, 'id'>) {
+    this.clientesService.crear(datos).subscribe((nuevo) => {
+      this.clientes.update((lista) => [...lista, nuevo]);
+    });
+  }
 }
