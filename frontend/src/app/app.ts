@@ -4,7 +4,7 @@ import { ListaClientes } from './components/lista-clientes/lista-clientes';
 import { Login } from './components/login/login';
 
 @Component({
-  imports: [RouterOutlet,ListaClientes,Login],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

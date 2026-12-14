@@ -3,6 +3,7 @@ import { clientesDemo } from '../../models/clientes-demo';
 import { FormCliente } from '../form-cliente/form-cliente';
 import { Cliente } from '../../models/cliente';
 import { ClientesService } from '../../services/clientes.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [FormCliente],
@@ -11,6 +12,7 @@ import { ClientesService } from '../../services/clientes.service';
   templateUrl: './lista-clientes.html',
 })
 export class ListaClientes {
+  private authService = inject(AuthService);
   public clientesService = inject(ClientesService);
   clientes = signal<Cliente[]>([]);
 
@@ -32,5 +34,8 @@ export class ListaClientes {
     this.clientesService.crear(datos).subscribe((nuevo) => {
       this.clientes.update((lista) => [...lista, nuevo]);
     });
+  }
+  cerrarSesion() {
+    this.authService.logout();
   }
 }
