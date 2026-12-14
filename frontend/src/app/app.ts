@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ListaClientes } from './components/lista-clientes/lista-clientes';
+import { Login } from './components/login/login';
 
 @Component({
-  imports: [RouterOutlet,ListaClientes],
+  imports: [RouterOutlet,ListaClientes,Login],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

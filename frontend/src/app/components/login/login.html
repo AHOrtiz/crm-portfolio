@@ -1,0 +1,6 @@
+
+<form  [formGroup]="form" (ngSubmit)="entrar()">
+  <input type="email" formControlName="email" placeholder="Email" />
+  <input type="password" formControlName="password" placeholder="Password" />
+  <button type="submit" [disabled]="form.invalid">Login</button>
+</form>
