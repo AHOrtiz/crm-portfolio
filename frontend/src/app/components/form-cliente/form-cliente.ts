@@ -1,9 +1,12 @@
 import { Component, inject,output } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Cliente } from '../../models/cliente';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,FormsModule, MatFormFieldModule, MatInputModule,  MatButtonModule],
   selector: 'app-form-cliente',
   styleUrl: './form-cliente.scss',
   templateUrl: './form-cliente.html',

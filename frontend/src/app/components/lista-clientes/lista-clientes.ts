@@ -5,8 +5,14 @@ import { Cliente } from '../../models/cliente';
 import { ClientesService } from '../../services/clientes.service';
 import { AuthService } from '../../services/auth.service';
 
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
+
+
 @Component({
-  imports: [FormCliente],
+  imports: [FormCliente,MatTableModule, MatButtonModule, MatIconModule, MatChipsModule],
   selector: 'app-lista-clientes',
   styleUrl: './lista-clientes.scss',
   templateUrl: './lista-clientes.html',
@@ -15,6 +21,7 @@ export class ListaClientes {
   private authService = inject(AuthService);
   public clientesService = inject(ClientesService);
   clientes = signal<Cliente[]>([]);
+  columnas = ['nombre', 'email', 'telefono', 'empresa', 'etapa', 'acciones'];
 
   obtenerClientes() {
     this.clientesService.obtenerTodos().subscribe((data: Cliente[]) => {
@@ -37,5 +44,17 @@ export class ListaClientes {
   }
   cerrarSesion() {
     this.authService.logout();
+  }
+  colorEtapa(etapa: string): 'info' | 'warn' | 'success' | 'secondary' {
+    switch (etapa) {
+      case 'nuevo':
+        return 'info';
+      case 'contactado':
+        return 'warn';
+      case 'cerrado':
+        return 'success';
+      default:
+        return 'secondary';
+    }
   }
 }

@@ -1,6 +1,32 @@
+<div class="login-container">
+  <mat-card class="login" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Iniciar Sesión</mat-card-title>
+    </mat-card-header>
 
-<form  [formGroup]="form" (ngSubmit)="entrar()">
-  <input type="email" formControlName="email" placeholder="Email" />
-  <input type="password" formControlName="password" placeholder="Password" />
-  <button type="submit" [disabled]="form.invalid">Login</button>
-</form>
+    <form [formGroup]="form" (ngSubmit)="entrar()">
+      <mat-card-content class="campos">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+          @if (form.controls.email.hasError('email')) {
+          <mat-error>Escribe un email válido</mat-error>
+          }
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" formControlName="password" />
+        </mat-form-field>
+      </mat-card-content>
+
+      @if (errorMsg()) {
+      <p class="error" role="alert">{{ errorMsg() }}</p>
+      }
+      <mat-card-actions class="acciones">
+        <button mat-flat-button type="submit" [disabled]="form.invalid">Entrar</button>
+      </mat-card-actions>
+    </form>
+  </mat-card>
+</div>

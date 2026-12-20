@@ -1,7 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ListaClientes } from './components/lista-clientes/lista-clientes';
-import { Login } from './components/login/login';
 
 @Component({
   imports: [RouterOutlet],

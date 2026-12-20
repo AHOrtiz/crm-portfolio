@@ -1,0 +1,15 @@
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+mat-form-field {
+  flex: 1 1 200px;
+}
+
+button {
+  margin-top: 0.5rem;
+}

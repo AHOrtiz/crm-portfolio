@@ -1,0 +1,41 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login {
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem;
+}
+
+mat-card-header {
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.error {
+  color: #b3261e;
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+

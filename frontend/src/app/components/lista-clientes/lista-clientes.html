@@ -1,30 +1,49 @@
-<button (click)="cerrarSesion()">Cerrar sesión</button>
-<app-form-cliente (clienteNuevo)="addCliente($event)"></app-form-cliente>
+<div class="contenedor">
+  <div class="encabezado">
+    <h1>Clientes</h1>
+    <button mat-stroked-button (click)="cerrarSesion()">Cerrar sesión</button>
+  </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>Nombre</th>
-      <th>Email</th>
-      <th>Telefono</th>
-      <th>Empresa</th>
-      <th>Etapa</th>
-      <th>Acciones</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for(cliente of clientes(); track cliente.id){
-    <tr>
-      <td>{{cliente.nombre}}</td>
-      <td>{{cliente.email}}</td>
-      <td>{{cliente.telefono || 'Sin teléfono'}}</td>
-      <td>{{cliente.empresa}}</td>
-      <td>
-        <span [class]="'etapa ' + cliente.etapa">{{cliente.etapa}}</span>
+  <app-form-cliente (clienteNuevo)="addCliente($event)" />
+
+  <table mat-table [dataSource]="clientes()">
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let c">{{ c.nombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let c">{{ c.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="telefono">
+      <th mat-header-cell *matHeaderCellDef>Telefono</th>
+      <td mat-cell *matCellDef="let c">{{ c.telefono || 'Sin teléfono' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="empresa">
+      <th mat-header-cell *matHeaderCellDef>Empresa</th>
+      <td mat-cell *matCellDef="let c">{{ c.empresa }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="etapa">
+      <th mat-header-cell *matHeaderCellDef>Etapa</th>
+      <td mat-cell *matCellDef="let c">
+        <mat-chip [class]="'etapa-' + c.etapa">{{ c.etapa }}</mat-chip>
       </td>
-      <td><button (click)="eliminar(cliente.id)">Eliminar</button></td>
-    </tr>
-    }
-  </tbody>
+    </ng-container>
 
-</table>
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let c">
+        <button mat-icon-button color="warn" (click)="eliminar(c.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+  </table>
+</div>
